@@ -2,18 +2,16 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LTC Consulting — B2B Hamkorlikka Taklif | Koreyada Ta’lim</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LTC Consulting — B2B Hamkorlik | Study in South Korea</title>
+  <meta name="description" content="LTC Consulting — O‘zbekistondagi o‘quv markazlari va konsalting firmalari uchun Koreya universitetlariga B2B qabul va viza hamkorligi." />
   <style>
     :root {
       --bg-base: #060913;
-      --bg-surface: #0d1424;
-      --bg-surface-2: #121c33;
-      --glass-bg: rgba(13, 20, 36, 0.72);
-      --glass-elevated: rgba(18, 28, 51, 0.85);
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-strong: rgba(18, 28, 51, 0.9);
       --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-highlight: rgba(56, 189, 248, 0.34);
-      --border-top-shine: rgba(255, 255, 255, 0.12);
+      --border-glow: rgba(56, 189, 248, 0.35);
       --primary: #2563eb;
       --primary-bright: #3b82f6;
       --cyan: #38bdf8;
@@ -21,13 +19,11 @@
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --text-main: #f8fafc;
-      --text-body: #cbd5e1;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --shadow-card: 0 18px 42px -12px rgba(2, 6, 23, 0.75);
-      --shadow-glow: 0 12px 32px -6px rgba(37, 99, 235, 0.5);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
     }
 
     * {
@@ -42,17 +38,16 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg-base);
       color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.55;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      padding-bottom: 56px;
     }
 
-    /* Ambient Background Orbs & Architectural Grid */
+    /* Ambient Background Lighting */
     .ambient-canvas {
       position: fixed;
       inset: 0;
@@ -65,699 +60,418 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(85px);
-      opacity: 0.45;
-      animation: floatOrb 16s ease-in-out infinite alternate;
+      opacity: 0.42;
     }
 
     .orb-1 {
-      width: 340px;
-      height: 340px;
+      width: 320px;
+      height: 320px;
       background: radial-gradient(circle, #2563eb 0%, transparent 70%);
       top: -90px;
       left: -80px;
     }
 
     .orb-2 {
-      width: 300px;
-      height: 300px;
+      width: 290px;
+      height: 290px;
       background: radial-gradient(circle, #0284c7 0%, transparent 70%);
       top: 34%;
-      right: -110px;
-      animation-delay: -5s;
+      right: -100px;
     }
 
     .orb-3 {
-      width: 320px;
-      height: 320px;
+      width: 300px;
+      height: 300px;
       background: radial-gradient(circle, #1d4ed8 0%, transparent 70%);
       bottom: -80px;
       left: 10%;
-      opacity: 0.35;
-      animation-delay: -9s;
     }
 
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, 32px, 0) scale(1.08); }
-    }
-
-    .hero-grid-pattern {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 560px;
-      height: 460px;
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
       background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
-      background-size: 28px 28px;
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 20%, #000 35%, transparent 100%);
-      mask-image: radial-gradient(ellipse 75% 70% at 50% 20%, #000 35%, transparent 100%);
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse at top, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at top, black 20%, transparent 78%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Sticky Glass Navigation Bar */
-    .sticky-nav {
+    /* Sticky Top Glass Navbar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       background: rgba(6, 9, 19, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 14px;
     }
 
-    .nav-inner {
+    .topbar-inner {
       max-width: 480px;
       margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .brand-lockup {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: inherit;
+      color: var(--text-main);
     }
 
-    .logo-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #1d4ed8 0%, #0ea5e9 100%);
-      padding: 1px;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
-      flex-shrink: 0;
-    }
-
-    .logo-mark-inner {
-      width: 100%;
-      height: 100%;
+    .brand-logo {
+      width: 36px;
+      height: 36px;
       border-radius: 11px;
-      background: linear-gradient(160deg, rgba(13, 20, 36, 0.92), rgba(30, 58, 138, 0.75));
+      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
     }
 
-    .brand-titles {
+    .brand-text {
       display: flex;
       flex-direction: column;
     }
 
-    .brand-name-row {
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      line-height: 1.15;
-    }
-
-    .verified-tick {
+    .verified-icon {
+      width: 15px;
+      height: 15px;
       color: var(--cyan);
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .brand-subtitle {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--cyan);
-      letter-spacing: 0.02em;
-    }
-
-    /* Sliding Pill Language Toggle */
-    .lang-pill {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(13, 20, 36, 0.95);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 3px;
-      width: 126px;
-      height: 34px;
       flex-shrink: 0;
     }
 
-    .lang-glider {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: calc(33.333% - 2px);
-      height: calc(100% - 6px);
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* 3-Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.55);
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 1;
+      padding: 3px;
+      gap: 2px;
     }
 
-    .lang-pill[data-active="en"] .lang-glider {
-      transform: translateX(100%);
-    }
-
-    .lang-pill[data-active="ko"] .lang-glider {
-      transform: translateX(200%);
-    }
-
-    .lang-option {
-      position: relative;
-      z-index: 2;
+    .lang-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: color 0.2s ease;
+      transition: all 0.2s ease;
+      letter-spacing: 0.03em;
     }
 
-    .lang-option.active {
+    .lang-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
       color: #ffffff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
     }
 
-    /* Main Layout Container */
-    .main-wrap {
+    /* Main Layout */
+    .wrapper {
       position: relative;
-      z-index: 2;
-      width: 100%;
+      z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: 16px 14px 0;
+      padding: 20px 16px 44px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Glassmorphic Card Base */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-top-color: var(--border-top-shine);
-      border-radius: var(--radius-xl);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .glass-card-accent {
-      background: linear-gradient(165deg, rgba(15, 25, 48, 0.9) 0%, rgba(11, 18, 34, 0.94) 100%);
-      border: 1px solid var(--border-highlight);
-      box-shadow: var(--shadow-card), 0 0 40px -15px rgba(56, 189, 248, 0.22);
-    }
-
-    /* Scroll Reveal with Immediate Safe Fallback */
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .js-ready .reveal.pending {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
     /* Hero Section */
-    .hero-card {
-      padding: 24px 20px 22px;
+    .hero {
+      text-align: center;
+      padding: 8px 4px 4px;
     }
 
-    .hero-status-pill {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      gap: 7px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-glow);
       color: var(--cyan);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .status-dot {
+    .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--cyan);
-      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
-      animation: pulseRing 2s infinite;
-      flex-shrink: 0;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2s infinite;
     }
 
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
-      70% { box-shadow: 0 0 0 7px rgba(56, 189, 248, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    .hero-heading {
-      font-size: 31px;
-      font-weight: 900;
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.12;
+      line-height: 1.15;
+      margin-bottom: 10px;
       background: linear-gradient(180deg, #ffffff 30%, #bae6fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
     }
 
     .hero-tagline {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--cyan);
-      line-height: 1.35;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .hero-subtitle {
+    .hero-desc {
       font-size: 14px;
-      color: var(--text-body);
-      line-height: 1.6;
-      margin-bottom: 20px;
+      color: var(--text-secondary);
+      max-width: 410px;
+      margin: 0 auto;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Shimmer Primary Button */
-    .btn-shimmer {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 54px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0284c7 100%);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 800;
-      text-decoration: none;
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      box-shadow: var(--shadow-glow);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-shimmer::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 75%;
-      height: 100%;
-      background: linear-gradient(
-        110deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.28) 50%,
-        transparent 100%
-      );
-      animation: shimmerSweep 3.4s infinite;
-      pointer-events: none;
-    }
-
-    @keyframes shimmerSweep {
-      0% { left: -120%; }
-      45% { left: 140%; }
-      100% { left: 140%; }
-    }
-
-    .btn-shimmer:active {
-      transform: scale(0.98);
-    }
-
-    .btn-ghost-cyan {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 46px;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      color: #e0f2fe;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-ghost-cyan:hover {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: var(--cyan);
-    }
-
-    .btn-ghost-cyan:active {
-      transform: scale(0.98);
-    }
-
-    /* 3-Card Bento Stats Row */
+    /* Bento Stats */
     .bento-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 9px;
     }
 
-    .bento-stat-card {
-      background: var(--glass-bg);
+    .stat-card {
+      background: var(--bg-surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
-      border-top-color: var(--border-top-shine);
       border-radius: var(--radius-lg);
-      padding: 14px 8px;
+      padding: 14px 10px;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 25px -10px rgba(2, 6, 23, 0.7);
-    }
-
-    .bento-num {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 15%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .bento-desc {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.25;
-    }
-
-    /* Section Title Header */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .sec-title {
-      font-size: 17.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-      line-height: 1.28;
-    }
-
-    .sec-badge {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--cyan);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .sec-badge-verified {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--emerald-soft);
-      border-color: rgba(16, 185, 129, 0.32);
-      color: #34d399;
-    }
-
-    /* Intro & 3-Step Connected Workflow */
-    .intro-body {
-      font-size: 14px;
-      color: var(--text-body);
-      line-height: 1.6;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .workflow-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .workflow-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
       position: relative;
-      padding-bottom: 18px;
+      overflow: hidden;
     }
 
-    .workflow-step:last-child {
-      padding-bottom: 0;
-    }
-
-    .step-rail {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .step-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.16));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
-      z-index: 2;
-    }
-
-    .workflow-step:not(:last-child) .step-rail::after {
+    .stat-card::before {
       content: "";
-      width: 2px;
-      height: calc(100% + 14px);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.5) 0%, rgba(37, 99, 235, 0.15) 100%);
       position: absolute;
-      top: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
     }
 
-    .step-content {
-      padding-top: 2px;
-    }
-
-    .step-title {
-      font-size: 14.5px;
+    .stat-num {
+      font-size: 18px;
       font-weight: 800;
       color: #ffffff;
+      letter-spacing: -0.02em;
       margin-bottom: 3px;
     }
 
-    .step-desc {
-      font-size: 13px;
+    .stat-num span {
+      color: var(--cyan);
+    }
+
+    .stat-label {
+      font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.48;
+      line-height: 1.3;
     }
 
-    /* 5 Premium Feature Cards */
-    .features-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Glass Cards */
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
     }
 
-    .feature-tile {
+    .glass-card.featured {
+      border-color: var(--border-glow);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(14, 34, 68, 0.72) 100%);
+    }
+
+    .section-header {
       display: flex;
       align-items: center;
-      gap: 13px;
-      background: rgba(18, 28, 51, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 13px 14px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .feature-tile:hover {
-      border-color: rgba(56, 189, 248, 0.35);
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 9px;
     }
 
-    .feature-icon-wrap {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.24), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.3);
+    .icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .card-lead {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* Feature List */
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .feature-text {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #e2e8f0;
-      line-height: 1.42;
-    }
-
-    /* License Credential Preview Card */
-    .license-preview-box {
+    /* 3-Step Workflow */
+    .steps {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 14px;
-      background: rgba(6, 9, 19, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .mini-cert-thumb {
-      width: 72px;
-      height: 94px;
-      border-radius: 10px;
-      background: #f8f6ef;
-      border: 1.5px solid #94a3b8;
-      padding: 7px 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
       position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    .mini-cert-head {
-      text-align: center;
-      font-size: 6.5px;
-      font-weight: 900;
-      color: #0f172a;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 3px;
-      letter-spacing: 0.08em;
-    }
-
-    .mini-cert-lines {
+    .step-row {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: flex-start;
+      gap: 13px;
+      position: relative;
     }
 
-    .mini-line {
-      height: 3.5px;
-      background: #cbd5e1;
-      border-radius: 2px;
-    }
-
-    .mini-line.dark {
-      background: #475569;
-      width: 75%;
-    }
-
-    .mini-seal {
-      align-self: flex-end;
-      width: 18px;
-      height: 18px;
-      border: 1.5px solid #dc2626;
-      border-radius: 3px;
-      color: #dc2626;
-      font-size: 6px;
-      font-weight: 900;
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
 
-    .license-details {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .lic-detail-row {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .lic-k {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .lic-v {
-      font-size: 13px;
+    .step-body h4 {
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
+      color: #f8fafc;
+      margin-bottom: 2px;
     }
 
-    /* Interactive Expandable Program Cards */
-    .programs-stack {
+    .step-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Expandable Programs */
+    .programs-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .program-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .program-accordion {
-      background: rgba(18, 28, 51, 0.65);
+    .program-item {
+      background: rgba(15, 23, 42, 0.65);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color 0.22s ease, background-color 0.22s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .program-accordion.open {
-      border-color: var(--border-highlight);
-      background: rgba(18, 28, 51, 0.92);
+    .program-item.open {
+      border-color: var(--border-glow);
+      background: rgba(23, 37, 68, 0.65);
     }
 
     .program-trigger {
@@ -769,1592 +483,694 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      cursor: pointer;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
       text-align: left;
-      color: inherit;
+      cursor: pointer;
     }
 
-    .prog-left {
+    .program-left {
       display: flex;
       align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .prog-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(37, 99, 235, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .prog-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.3;
-    }
-
-    .prog-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     .visa-tag {
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       padding: 3px 8px;
-      border-radius: 7px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
       color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
-    .prog-chevron {
+    .chevron {
+      width: 16px;
+      height: 16px;
       color: var(--text-muted);
       transition: transform 0.25s ease;
-      display: flex;
-      align-items: center;
+      flex-shrink: 0;
     }
 
-    .program-accordion.open .prog-chevron {
+    .program-item.open .chevron {
       transform: rotate(180deg);
       color: var(--cyan);
     }
 
-    .program-panel {
+    .program-detail {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.28s ease;
     }
 
-    .program-accordion.open .program-panel {
-      max-height: 140px;
-    }
-
-    .program-panel-inner {
-      padding: 0 14px 14px 59px;
+    .program-detail-inner {
+      padding: 0 14px 13px;
       font-size: 13px;
-      color: var(--text-body);
-      line-height: 1.5;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding-top: 10px;
     }
 
-    /* B2B Terms & Quote Box */
-    .terms-text {
-      font-size: 14px;
-      color: var(--text-body);
-      line-height: 1.6;
-      margin-bottom: 12px;
+    /* Official Korean License Card */
+    .license-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(12, 30, 58, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .quote-banner {
-      margin-top: 14px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(56, 189, 248, 0.1) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-left: 4px solid var(--cyan);
-      border-radius: 14px;
-      padding: 14px 15px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #f0f9ff;
-      line-height: 1.48;
-    }
-
-    /* Conversion Contact Hub */
-    .contact-stack {
+    .license-info {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-top: 14px;
+      gap: 5px;
     }
 
-    .contact-btn-rich {
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .license-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .license-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .btn-license {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-license:hover {
+      background: rgba(56, 189, 248, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Quote Banner */
+    .quote-banner {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(37, 99, 235, 0.14);
+      border-left: 3px solid var(--cyan);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    /* CTA Buttons */
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cta-header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .cta-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .cta-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-cta {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: 17px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
       text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
-    .contact-btn-rich:active {
+    .btn-cta:active {
       transform: scale(0.985);
     }
 
-    .contact-btn-primary {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0284c7 100%);
-      border: 1px solid rgba(147, 197, 253, 0.38);
+    .btn-cta-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
       color: #ffffff;
-      box-shadow: var(--shadow-glow);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+      border: 1px solid rgba(125, 211, 252, 0.35);
     }
 
-    .contact-btn-primary::after {
+    .btn-cta-primary::after {
       content: "";
       position: absolute;
       top: 0;
       left: -120%;
-      width: 75%;
+      width: 70%;
       height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
-      animation: shimmerSweep 3.8s infinite 1.2s;
-      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 4.5s infinite;
     }
 
-    .contact-btn-secondary {
-      background: rgba(18, 28, 51, 0.85);
+    @keyframes shimmer {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-cta-glass {
+      background: var(--bg-surface-strong);
       border: 1px solid var(--border-subtle);
-      color: #ffffff;
+      color: var(--text-main);
     }
 
-    .contact-btn-secondary:hover {
-      border-color: var(--border-highlight);
+    .btn-cta-glass:hover {
+      border-color: var(--border-glow);
     }
 
-    .c-left {
+    .cta-left {
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 0;
     }
 
-    .c-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+    .cta-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
     }
 
-    .c-copy {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
+    .btn-cta-glass .cta-icon {
+      background: var(--cyan-soft);
+      color: var(--cyan);
     }
 
-    .c-title {
+    .cta-labels {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .cta-title {
       font-size: 14.5px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.25;
     }
 
-    .c-sub {
+    .cta-sub {
       font-size: 12px;
-      margin-top: 3px;
-      opacity: 0.88;
-      line-height: 1.3;
+      opacity: 0.82;
+      margin-top: 2px;
     }
 
-    /* Call Center Widget */
-    .phone-widget {
+    /* Phone Row with Copy Button */
+    .phone-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      background: rgba(18, 28, 51, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: 17px;
-      padding: 8px 10px 8px 14px;
     }
 
-    .phone-dial {
+    .phone-row .btn-cta {
+      flex: 1;
+    }
+
+    .btn-copy {
+      width: 54px;
+      border-radius: 16px;
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--cyan);
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #ffffff;
-      flex: 1;
-      min-width: 0;
-      padding: 4px 0;
-    }
-
-    .btn-copy-num {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(6, 9, 19, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #e0f2fe;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 10px 13px;
-      border-radius: 12px;
+      justify-content: center;
       cursor: pointer;
+      transition: all 0.2s ease;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-copy-num:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    .btn-copy-num:active {
-      transform: scale(0.95);
+    .btn-copy:hover {
+      border-color: var(--border-glow);
+      background: rgba(30, 41, 59, 0.95);
     }
 
     /* Footer */
-    .site-footer {
+    .footer {
       text-align: center;
-      padding: 16px 8px 4px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .footer-motto {
-      font-size: 14px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #e2e8f0 0%, #38bdf8 50%, #e2e8f0 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
-    }
-
-    .footer-meta {
-      font-size: 12px;
+      padding-top: 8px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
-    /* Full-Screen Modal for Korean Business Registration Certificate */
-    .modal-overlay {
+    .footer strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Modal for License Photo */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 120;
-      background: rgba(3, 6, 15, 0.88);
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.84);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
-    .modal-overlay.active {
+    .modal-backdrop.open {
       display: flex;
+      animation: fadeIn 0.2s ease;
     }
 
-    .modal-card {
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
       width: 100%;
-      max-width: 450px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: #0d1424;
-      border: 1px solid var(--border-highlight);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
-      animation: modalEntrance 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes modalEntrance {
-      from { opacity: 0; transform: scale(0.94) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      max-width: 460px;
+      max-height: 90vh;
+      background: #0f172a;
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
 
     .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .modal-h {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .modal-close-x {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: rgba(18, 28, 51, 0.9);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-body);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .modal-close-x:hover {
-      border-color: var(--cyan);
-      color: #ffffff;
-    }
-
-    /* High-Detail Vector/HTML Replica of Korean NTS Certificate */
-    .nts-document {
-      position: relative;
-      background: #f9f7f0;
-      color: #111827;
-      border: 2px solid #94a3b8;
-      border-radius: 14px;
-      padding: 18px 15px 15px;
-      box-shadow: inset 0 0 0 4px #f9f7f0, inset 0 0 0 5px #cbd5e1;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .nts-watermark {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.085;
-      pointer-events: none;
-    }
-
-    .nts-body {
-      position: relative;
-      z-index: 2;
-    }
-
-    .nts-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 800;
-      color: #334155;
-      margin-bottom: 8px;
-    }
-
-    .nts-nts-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #e2e8f0;
-      padding: 2px 7px;
-      border-radius: 4px;
-      color: #0f172a;
-    }
-
-    .nts-title-block {
-      text-align: center;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .nts-main-heading {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 0.25em;
-      padding-left: 0.25em;
-      color: #0f172a;
-    }
-
-    .nts-tax-type {
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
-      margin-top: 2px;
-    }
-
-    .nts-reg-line {
-      margin-top: 7px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .nts-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    .nts-field-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .nts-split-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nts-k {
-      width: 102px;
-      flex-shrink: 0;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .nts-v {
-      flex: 1;
-      font-weight: 800;
-      color: #0f172a;
-      word-break: break-word;
-    }
-
-    .nts-hr {
-      height: 1px;
-      background: #cbd5e1;
-      margin: 4px 0;
-    }
-
-    .nts-box-tag {
-      display: inline-block;
-      border: 1px solid #334155;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 0 4px;
-      margin-right: 5px;
-      border-radius: 2px;
-    }
-
-    .privacy-shield {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #e2e8f0;
-      border: 1px dashed #64748b;
-      color: #334155;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 4px;
-      user-select: none;
-    }
-
-    .privacy-mask-digits {
-      display: inline-block;
-      background: #cbd5e1;
-      color: #334155;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 0 6px;
-      border-radius: 3px;
-      letter-spacing: 0.08em;
-      user-select: none;
-    }
-
-    .nts-meta-checks {
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .nts-issue-date {
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: 0.06em;
-      margin-top: 8px;
-    }
-
-    .nts-bottom-codes {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .nts-office-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      color: #0f172a;
+    .modal-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
     }
 
-    .nts-office-en {
-      font-size: 10px;
-      font-weight: 600;
-      color: #475569;
-      margin-top: 2px;
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .nts-barcode-grid {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .nts-barcode-mask {
-      background: repeating-linear-gradient(
-        90deg,
-        #cbd5e1,
-        #cbd5e1 2px,
-        #e2e8f0 2px,
-        #e2e8f0 5px
-      );
-      border: 1px dashed #94a3b8;
-      border-radius: 5px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 8.5px;
-      font-weight: 800;
-      color: #334155;
-      letter-spacing: 0.03em;
-    }
-
-    .cert-photo-frame {
-      display: none;
+    .license-img-wrap {
       width: 100%;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border-highlight);
-      margin-bottom: 12px;
-      background: #f8fafc;
+      background: #090d16;
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
 
-    .cert-photo-frame img {
-      display: block;
+    #license-img {
       width: 100%;
       height: auto;
+      display: block;
     }
 
-    .privacy-disclaimer {
-      display: flex;
-      align-items: flex-start;
+    .license-fallback {
+      padding: 24px 18px;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
       gap: 8px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .license-fallback code {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 6px;
       font-size: 12px;
-      color: var(--text-body);
-      margin-bottom: 12px;
-      line-height: 1.45;
+    }
+
+    .modal-caption {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* Floating Toast */
-    .floating-toast {
+    .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(13, 20, 36, 0.96);
-      border: 1px solid var(--cyan);
-      color: #ffffff;
+      background: #0f172a;
+      border: 1px solid var(--border-glow);
+      color: #f8fafc;
       font-size: 13px;
-      font-weight: 700;
-      padding: 11px 18px;
+      font-weight: 600;
+      padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.25s ease;
       z-index: 200;
       white-space: nowrap;
     }
 
-    .floating-toast.show {
+    .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <!-- Ambient Light Orbs -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
-  <!-- Sticky Glass Top Navigation -->
-  <nav class="sticky-nav" aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a href="#top" class="brand-lockup">
-        <div class="logo-mark" aria-hidden="true">
-          <div class="logo-mark-inner">
-            <!-- Custom Geometric SVG Logo Mark -->
-            <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
-              <path d="M6 6V20H15" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M13 8H22M17.5 8V22" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="22" cy="20" r="2.2" fill="#38bdf8"/>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">LTC</div>
+        <div class="brand-text">
+          <div class="brand-name">
+            LTC Consulting
+            <svg class="verified-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.8 4.2L18.3 3.9L19.6 7.2L22.6 9.1L21.8 12.5L23.5 15.6L20.8 17.9L20.5 21.4L17 22L14.6 24.5L11.4 23.1L8.1 24.2L6 21.4L2.5 20.5L2.6 17L0.2 14.4L2.2 11.5L1.8 8L5 6.4L6.7 3.3L10.2 3.9L12 2ZM10.4 16.4L17.2 9.6L15.8 8.2L10.4 13.6L7.9 11.1L6.5 12.5L10.4 16.4Z"/>
             </svg>
           </div>
-        </div>
-        <div class="brand-titles">
-          <div class="brand-name-row">
-            <span class="brand-title">LTC Consulting</span>
-            <span class="verified-tick" title="Verified Official Partner" aria-label="Verified">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L14.8 4.2L18.4 4.1L19.6 7.5L22.5 9.6L21.5 13L22.5 16.4L19.6 18.5L18.4 21.9L14.8 21.8L12 24L9.2 21.8L5.6 21.9L4.4 18.5L1.5 16.4L2.5 13L1.5 9.6L4.4 7.5L5.6 4.1L9.2 4.2L12 2ZM10.6 16.2L17.1 9.7L15.7 8.3L10.6 13.4L8.3 11.1L6.9 12.5L10.6 16.2Z"/>
-              </svg>
-            </span>
-          </div>
-          <span class="brand-subtitle" data-i18n="navTag">B2B Korea Education Hub</span>
+          <span class="brand-sub" data-i18n="brandSub">B2B Partner Hub • South Korea</span>
         </div>
       </a>
 
-      <!-- Sliding Pill UZ / EN / KO Toggle -->
-      <div id="lang-pill" class="lang-pill" data-active="uz" role="group" aria-label="Language switch">
-        <div class="lang-glider"></div>
-        <button type="button" id="btn-uz" class="lang-option active" onclick="switchLang('uz')">UZ</button>
-        <button type="button" id="btn-en" class="lang-option" onclick="switchLang('en')">EN</button>
-        <button type="button" id="btn-ko" class="lang-option" onclick="switchLang('ko')">KO</button>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main id="top" class="main-wrap">
-    <div class="hero-grid-pattern" aria-hidden="true"></div>
-
-    <!-- 1. Hero Section -->
-    <section class="glass-card glass-card-accent hero-card reveal">
-      <div class="hero-status-pill">
-        <span class="status-dot"></span>
-        <span data-i18n="heroPill">B2B HAMKORLIKKA TAKLIF • UZBEKISTAN ↔ SOUTH KOREA</span>
+  <main class="wrapper">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        <span data-i18n="heroBadge">B2B HAMKORLIKKA TAKLIF</span>
       </div>
-
-      <h1 class="hero-heading">LTC Consulting</h1>
+      <h1>LTC Consulting</h1>
       <p class="hero-tagline" data-i18n="heroTagline">
         Koreyada ta’lim olish bo‘yicha ishonchli hamkoringiz!
       </p>
-      <p class="hero-subtitle" data-i18n="heroSubtitle">
-        LTC Consulting O‘zbekistondagi barcha o‘quv markazlari va konsalting firmalarini o‘zaro manfaatli B2B hamkorlikka taklif etadi.
+      <p class="hero-desc" data-i18n="heroDesc">
+        O‘zbekistondagi barcha o‘quv markazlari va konsalting firmalarini o‘zaro manfaatli B2B hamkorlikka taklif etamiz.
       </p>
+    </section>
 
-      <div class="hero-actions">
-        <a href="https://t.me/agency_ltc" target="_blank" rel="noopener noreferrer" class="btn-shimmer">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-          <span data-i18n="heroPrimaryBtn">B2B hamkorlikni boshlash — @agency_ltc</span>
-        </a>
-
-        <a href="#license-section" class="btn-ghost-cyan">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-          <span data-i18n="heroSecondaryBtn">Koreya litsenziyasini tekshirish (사업자등록증)</span>
-        </a>
+    <!-- Bento Stats -->
+    <section class="bento-stats">
+      <div class="stat-card">
+        <div class="stat-num">2018<span>+</span></div>
+        <div class="stat-label" data-i18n="stat1">O‘zbekistonda tajriba</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num"><span>사업자</span></div>
+        <div class="stat-label" data-i18n="stat2">Koreyada rasmiy litsenziya</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label" data-i18n="stat3">To‘liq viza va qabul nazorati</div>
       </div>
     </section>
 
-    <!-- Bento 3-Column Stats Row -->
-    <section class="bento-stats reveal" aria-label="Key highlights">
-      <div class="bento-stat-card">
-        <div class="bento-num" data-i18n="stat1Num">2018-yildan</div>
-        <div class="bento-desc" data-i18n="stat1Desc">O‘zbekistonda tajriba</div>
-      </div>
-      <div class="bento-stat-card">
-        <div class="bento-num">사업자</div>
-        <div class="bento-desc" data-i18n="stat2Desc">Koreyada rasmiy litsenziya</div>
-      </div>
-      <div class="bento-stat-card">
-        <div class="bento-num">100%</div>
-        <div class="bento-desc" data-i18n="stat3Desc">Masofaviy hujjat qabuli</div>
-      </div>
-    </section>
-
-    <!-- 2. Intro & 3-Step B2B Partnership Workflow Card -->
-    <section class="glass-card reveal">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="workflowHeading">Hamkorlik qanday ishlaydi?</h2>
-        <span class="sec-badge" data-i18n="workflowBadge">3 bosqich</span>
+    <!-- Why LTC Consulting -->
+    <section class="glass-card featured">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span data-i18n="whyTitle">Nima uchun LTC Consulting?</span>
+        </h2>
       </div>
 
-      <p class="intro-body" data-i18n="introParagraph">
+      <p class="card-lead" data-i18n="whyIntro">
         Agar sizning o‘quv markazingiz yoki konsalting firmangiz bo‘lsa va talabalaringiz Koreya universitetlarida tahsil olishni istasa, biz ular uchun universitetlarga hujjat topshirishdan boshlab, viza olishgacha bo‘lgan barcha jarayonlarda professional yordam ko‘rsatamiz.
       </p>
 
-      <div class="workflow-list">
-        <div class="workflow-step">
-          <div class="step-rail">
-            <div class="step-circle">01</div>
-          </div>
-          <div class="step-content">
-            <div class="step-title" data-i18n="step1Title">Talaba jalb qilish</div>
-            <div class="step-desc" data-i18n="step1Desc">Sizning markazingiz — o‘quv markazingiz yoki agentligingiz orqali talabalarni yig‘asiz.</div>
+      <ul class="feature-list">
+        <li class="feature-item">
+          <span class="check-circle">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span data-i18n="why1">2018-yildan buyon O‘zbekistonda faoliyat yuritamiz.</span>
+        </li>
+        <li class="feature-item">
+          <span class="check-circle">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span data-i18n="why2">Koreyada ham rasmiy ro‘yxatdan o‘tgan, 사업자 litsenziyasiga ega firmamiz.</span>
+        </li>
+        <li class="feature-item">
+          <span class="check-circle">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span data-i18n="why3">Koreyaning ko‘plab universitetlari bilan rasmiy hamkorlik qilamiz.</span>
+        </li>
+        <li class="feature-item">
+          <span class="check-circle">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span data-i18n="why4">Koreyaning deyarli barcha hududlaridagi universitetlar bilan ishlaymiz.</span>
+        </li>
+        <li class="feature-item">
+          <span class="check-circle">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span data-i18n="why5">Talabalarning hujjat topshirish va viza jarayonlarini to‘liq qo‘llab-quvvatlaymiz.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3-Step Workflow -->
+    <section class="glass-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span data-i18n="flowTitle">Hamkorlik mexanizmi</span>
+        </h2>
+      </div>
+
+      <div class="steps">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h4 data-i18n="step1Title">Talabalarni jalb qilish</h4>
+            <p data-i18n="step1Desc">Siz o‘quv markazingiz yoki agentligingiz orqali talabalarni tayyorlaysiz va yo‘naltirasiz.</p>
           </div>
         </div>
-
-        <div class="workflow-step">
-          <div class="step-rail">
-            <div class="step-circle">02</div>
-          </div>
-          <div class="step-content">
-            <div class="step-title" data-i18n="step2Title">Hujjat va qabul</div>
-            <div class="step-desc" data-i18n="step2Desc">LTC Consulting Korea — hujjatlarni masofadan qabul qilamiz va universitetga topshiramiz.</div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h4 data-i18n="step2Title">Masofaviy hujjat topshirish</h4>
+            <p data-i18n="step2Desc">Hujjatlarni onlayn qabul qilamiz, tekshiramiz va Koreya universitetlariga rasmiy topshiramiz.</p>
           </div>
         </div>
-
-        <div class="workflow-step">
-          <div class="step-rail">
-            <div class="step-circle">03</div>
-          </div>
-          <div class="step-content">
-            <div class="step-title" data-i18n="step3Title">Viza va jo‘nash</div>
-            <div class="step-desc" data-i18n="step3Desc">To‘liq nazorat — viza rasmiylashtirish va talabani Koreyaga kuzatishgacha hamrohlik.</div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h4 data-i18n="step3Title">Qabul va viza natijasi</h4>
+            <p data-i18n="step3Desc">Rasmiy taklifnoma (Invitation) va viza olishgacha bo‘lgan barcha bosqichlarni nazorat qilamiz.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Why LTC Consulting (5 Premium Feature Cards) -->
-    <section class="glass-card reveal">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="whyHeading">Nima uchun LTC Consulting?</h2>
-        <span class="sec-badge" data-i18n="whyBadge">5 afzallik</span>
+    <!-- Education Programs -->
+    <section class="glass-card">
+      <div class="section-header" style="margin-bottom: 4px;">
+        <h2 class="section-title">
+          <span class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <span data-i18n="progTitle">Hamkorlik doirasidagi ta’lim yo‘nalishlari</span>
+        </h2>
       </div>
+      <p class="programs-hint" data-i18n="progHint">Batafsil ma’lumot uchun yo‘nalish ustiga bosing</p>
 
-      <div class="features-stack">
-        <div class="feature-tile">
-          <div class="feature-icon-wrap" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </div>
-          <span class="feature-text" data-i18n="feat1">2018-yildan buyon O‘zbekistonda faoliyat yuritamiz.</span>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-icon-wrap" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <polyline points="9 12 11 14 15 10"></polyline>
-            </svg>
-          </div>
-          <span class="feature-text" data-i18n="feat2">Koreyada ham rasmiy ro‘yxatdan o‘tgan, 사업자 litsenziyasiga ega firmamiz.</span>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-icon-wrap" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-            </svg>
-          </div>
-          <span class="feature-text" data-i18n="feat3">Koreyaning ko‘plab universitetlari bilan rasmiy hamkorlik qilamiz.</span>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-icon-wrap" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-          </div>
-          <span class="feature-text" data-i18n="feat4">Koreyaning deyarli barcha hududlaridagi universitetlar bilan ishlaymiz.</span>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-icon-wrap" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <polyline points="9 15 11 17 15 13"></polyline>
-            </svg>
-          </div>
-          <span class="feature-text" data-i18n="feat5">Talabalarning hujjat topshirish va viza jarayonlarini to‘liq qo‘llab-quvvatlaymiz.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Official Korean License Verification Section -->
-    <section id="license-section" class="glass-card glass-card-accent reveal">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="licHeading">Rasmiy Koreya litsenziyasi (사업자등록증)</h2>
-        <span class="sec-badge sec-badge-verified">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          <span>Verified • 국세청</span>
-        </span>
-      </div>
-
-      <div class="license-preview-box">
-        <!-- Miniature Visual Preview of the Korean Certificate -->
-        <div class="mini-cert-thumb" aria-hidden="true">
-          <div class="mini-cert-head">사업자등록증</div>
-          <div class="mini-cert-lines">
-            <div class="mini-line dark"></div>
-            <div class="mini-line"></div>
-            <div class="mini-line dark"></div>
-            <div class="mini-line"></div>
-          </div>
-          <div class="mini-seal">인</div>
-        </div>
-
-        <div class="license-details">
-          <div class="lic-detail-row">
-            <span class="lic-k" data-i18n="licCompanyLabel">Kompaniya (상호):</span>
-            <span class="lic-v">엘티씨 (LTC)</span>
-          </div>
-          <div class="lic-detail-row">
-            <span class="lic-k" data-i18n="licActivityLabel">Faoliyat turi (업태 / 종목):</span>
-            <span class="lic-v">교육서비스업 / 유학 컨설팅</span>
-          </div>
-          <div class="lic-detail-row">
-            <span class="lic-k" data-i18n="licRegionLabel">Manzil (사업장소재지):</span>
-            <span class="lic-v">대전광역시 서구 도안동로303번안길 7-32, 401호</span>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="btn-ghost-cyan" onclick="openCertModal()">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-          <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <span data-i18n="licViewBtn">Hujjat nusxasini ko‘rish</span>
-      </button>
-    </section>
-
-    <!-- 5. Interactive Expandable Education Programs -->
-    <section class="glass-card reveal">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="progHeading">Hamkorlik doirasidagi ta’lim yo‘nalishlari</h2>
-      </div>
-
-      <div class="programs-stack">
-        <!-- 1. Magistratura — E-viza -->
-        <div class="program-accordion">
-          <button type="button" class="program-trigger" aria-expanded="false" onclick="toggleProgram(this)">
-            <div class="prog-left">
-              <div class="prog-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
-              </div>
-              <span class="prog-name" data-i18n="prog1Title">Magistratura — E-viza</span>
-            </div>
-            <div class="prog-right">
+      <div class="program-list">
+        <div class="program-item">
+          <button type="button" class="program-trigger">
+            <span class="program-left">
+              <span data-i18n="p1Name">Magistratura — E-viza</span>
               <span class="visa-tag">E-VISA</span>
-              <span class="prog-chevron">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </span>
-            </div>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="program-panel">
-            <div class="program-panel-inner" data-i18n="prog1Desc">
-              Universitet tomonidan to‘g‘ridan-to‘g‘ri elektron viza tasdiqnomasi (E-visa) rasmiylashtiriladigan tezkor magistratura dasturlari.
+          <div class="program-detail">
+            <div class="program-detail-inner" data-i18n="p1Desc">
+              Elektron viza asosida tezkor qabul jarayoni. Hujjatlarni masofadan rasmiylashtirish va universitet bilan to‘g‘ridan-to‘g‘ri ishlash.
             </div>
           </div>
         </div>
 
-        <!-- 2. Magistratura — elchixona orqali -->
-        <div class="program-accordion">
-          <button type="button" class="program-trigger" aria-expanded="false" onclick="toggleProgram(this)">
-            <div class="prog-left">
-              <div class="prog-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path>
-                </svg>
-              </div>
-              <span class="prog-name" data-i18n="prog2Title">Magistratura — elchixona orqali</span>
-            </div>
-            <div class="prog-right">
+        <div class="program-item">
+          <button type="button" class="program-trigger">
+            <span class="program-left">
+              <span data-i18n="p2Name">Magistratura — elchixona orqali</span>
               <span class="visa-tag">D-2 EMBASSY</span>
-              <span class="prog-chevron">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </span>
-            </div>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="program-panel">
-            <div class="program-panel-inner" data-i18n="prog2Desc">
-              Koreya elchixonasi orqali D-2 talaba vizasi asosida magistraturaga hujjat topshirish va to‘liq konsalting hamrohligi.
+          <div class="program-detail">
+            <div class="program-detail-inner" data-i18n="p2Desc">
+              Koreya Respublikasi elchixonasi orqali standart D-2 talaba vizasi asosida magistratura dasturlariga hujjat topshirish.
             </div>
           </div>
         </div>
 
-        <!-- 3. Bakalavr -->
-        <div class="program-accordion">
-          <button type="button" class="program-trigger" aria-expanded="false" onclick="toggleProgram(this)">
-            <div class="prog-left">
-              <div class="prog-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
-              <span class="prog-name" data-i18n="prog3Title">Bakalavr</span>
-            </div>
-            <div class="prog-right">
+        <div class="program-item">
+          <button type="button" class="program-trigger">
+            <span class="program-left">
+              <span data-i18n="p3Name">Bakalavr</span>
               <span class="visa-tag">D-2 DEGREE</span>
-              <span class="prog-chevron">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </span>
-            </div>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="program-panel">
-            <div class="program-panel-inner" data-i18n="prog3Desc">
-              Koreyaning turli hududlaridagi nufuzli universitetlarning bakalavriat yo‘nalishlariga qabul va grant imkoniyatlari.
+          <div class="program-detail">
+            <div class="program-detail-inner" data-i18n="p3Desc">
+              Koreyaning barcha hududlaridagi nufuzli universitetlarning bakalavriat yo‘nalishlariga kirish va grant dasturlari.
             </div>
           </div>
         </div>
 
-        <!-- 4. Kasbiy ta’lim -->
-        <div class="program-accordion">
-          <button type="button" class="program-trigger" aria-expanded="false" onclick="toggleProgram(this)">
-            <div class="prog-left">
-              <div class="prog-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-              </div>
-              <span class="prog-name" data-i18n="prog4Title">Kasbiy ta’lim</span>
-            </div>
-            <div class="prog-right">
-              <span class="visa-tag">D-2-1 VOCATIONAL</span>
-              <span class="prog-chevron">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </span>
-            </div>
+        <div class="program-item">
+          <button type="button" class="program-trigger">
+            <span class="program-left">
+              <span data-i18n="p4Name">Kasbiy ta’lim</span>
+              <span class="visa-tag">VOCATIONAL</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="program-panel">
-            <div class="program-panel-inner" data-i18n="prog4Desc">
-              Amaliy ko‘nikmalar va texnik mutaxassisliklarga yo‘naltirilgan kollej hamda kasbiy ta’lim (D-2-1) dasturlari.
+          <div class="program-detail">
+            <div class="program-detail-inner" data-i18n="p4Desc">
+              Amaliy ko‘nikmalar va texnik mutaxassisliklarga yo‘naltirilgan kollej va kasbiy ta’lim dasturlari.
             </div>
           </div>
         </div>
 
-        <!-- 5. Til kurslari (D-4) -->
-        <div class="program-accordion">
-          <button type="button" class="program-trigger" aria-expanded="false" onclick="toggleProgram(this)">
-            <div class="prog-left">
-              <div class="prog-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-              </div>
-              <span class="prog-name" data-i18n="prog5Title">Til kurslari (D-4)</span>
-            </div>
-            <div class="prog-right">
+        <div class="program-item">
+          <button type="button" class="program-trigger">
+            <span class="program-left">
+              <span data-i18n="p5Name">Til kurslari (D-4)</span>
               <span class="visa-tag">D-4 LANGUAGE</span>
-              <span class="prog-chevron">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </span>
-            </div>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="program-panel">
-            <div class="program-panel-inner" data-i18n="prog5Desc">
-              Universitet qoshidagi koreys tili markazlarida (D-4 vizasi) o‘qish va keyinchalik bakalavr/magistraturaga o‘tish imkoniyati.
+          <div class="program-detail">
+            <div class="program-detail-inner" data-i18n="p5Desc">
+              Universitet qoshidagi koreys tili kurslari (D-4 vizasi) uchun to‘liq hujjatlar paketi va viza ko‘magi.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. B2B Cooperation Terms & Conversion Contact Hub -->
-    <section class="glass-card glass-card-accent reveal">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="termsHeading">B2B hamkorlik shartlari</h2>
-        <span class="sec-badge">B2B</span>
-      </div>
-
-      <p class="terms-text" data-i18n="termsP1">
-        Hamkorlik shartlari talabalaringiz soni, tanlangan ta’lim bosqichi va universitetga qarab o‘zaro kelishiladi.
-      </p>
-      <p class="terms-text" data-i18n="termsP2">
-        Biz barcha hujjat va qabul jarayonlarini professional tarzda tashkil etib, hamkorlarimizga o‘z faoliyatini kengaytirish va yangi imkoniyatlardan foydalanishda ko‘maklashamiz.
-      </p>
-
-      <div class="quote-banner" data-i18n="termsQuote">
-        Siz talabalarni jalb qiling, Koreyadagi qabul va hujjat jarayonlarini LTC Consulting bilan hamkorlikda amalga oshiring!
-      </div>
-
-      <!-- Contact Hub -->
-      <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-subtle);">
-        <div class="sec-head" style="margin-bottom: 8px;">
-          <h3 class="sec-title" data-i18n="contactHeading">Hamkorlik uchun</h3>
-        </div>
-        <p class="terms-text" style="margin-bottom: 0;" data-i18n="contactIntro">
-          B2B hamkorlik bo‘yicha batafsil ma’lumot olish va hamkorlikni yo‘lga qo‘yish uchun Telegram orqali biz bilan bog‘laning.
-        </p>
-
-        <div class="contact-stack">
-          <!-- Primary Telegram Manager -->
-          <a href="https://t.me/agency_ltc" target="_blank" rel="noopener noreferrer" class="contact-btn-rich contact-btn-primary">
-            <div class="c-left">
-              <div class="c-icon" style="background: rgba(255, 255, 255, 0.18);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                </svg>
-              </div>
-              <div class="c-copy">
-                <span class="c-title" data-i18n="cta1Title">Telegram orqali B2B menejerga yozish</span>
-                <span class="c-sub" data-i18n="cta1Sub">@agency_ltc — hamkorlik shartlari va hamkorlikni yo‘lga qo‘yish</span>
-              </div>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
-
-          <!-- Secondary Telegram Channel -->
-          <a href="https://t.me/ltcconsultinguz" target="_blank" rel="noopener noreferrer" class="contact-btn-rich contact-btn-secondary">
-            <div class="c-left">
-              <div class="c-icon" style="background: rgba(56, 189, 248, 0.14); color: var(--cyan);">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 2L11 13"></path>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </div>
-              <div class="c-copy">
-                <span class="c-title" data-i18n="cta2Title">Rasmiy Telegram kanalimiz</span>
-                <span class="c-sub" style="color: var(--text-muted);" data-i18n="cta2Sub">@ltcconsultinguz — yangiliklar va viza natijalari</span>
-              </div>
-            </div>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-          </a>
-
-          <!-- Call Center Widget -->
-          <div class="phone-widget">
-            <a href="tel:+821095390090" class="phone-dial">
-              <div class="c-icon" style="background: rgba(16, 185, 129, 0.14); color: #34d399;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-              </div>
-              <div class="c-copy">
-                <span class="c-title">+8210-9539-0090</span>
-                <span class="c-sub" style="color: var(--text-muted);" data-i18n="cta3Sub">Koreya ofisi aloqa raqami (+8210-9539-0090)</span>
-              </div>
-            </a>
-
-            <button type="button" class="btn-copy-num" onclick="copyPhoneNumber()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span data-i18n="copyLabel">Nusxa</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <p class="footer-motto" data-i18n="footerMotto">
-        LTC Consulting — birgalikda ko‘proq imkoniyatlar sari!
-      </p>
-      <p class="footer-meta">Uzbekistan • South Korea • B2B Education Network</p>
-    </footer>
-  </main>
-
-  <!-- Full-Screen Official Korean Certificate Modal -->
-  <div id="cert-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" onclick="closeOnOverlay(event)">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="cert-modal-title" class="modal-h" data-i18n="modalHeading">사업자등록증 — Rasmiy Koreya litsenziyasi</h3>
-        <button type="button" class="modal-close-x" aria-label="Close" onclick="closeCertModal()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Optional External Image Override if license.png / license.webp exists in same folder -->
-      <div id="cert-image-container" class="cert-photo-frame">
-        <img id="cert-external-img" alt="사업자등록증 — LTC Consulting" />
-      </div>
-
-      <!-- Authentic Vector/HTML Korean NTS Business Registration Certificate -->
-      <div id="nts-vector-doc" class="nts-document">
-        <!-- National Tax Service Taegeuk Watermark -->
-        <div class="nts-watermark" aria-hidden="true">
-          <svg width="205" height="205" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="88" fill="none" stroke="#1e3a8a" stroke-width="10"/>
-            <path d="M100,24 A76,76 0 0,1 176,100 A38,38 0 0,1 100,100 A38,38 0 0,0 24,100 A76,76 0 0,1 100,24 Z" fill="#dc2626"/>
-            <path d="M100,176 A76,76 0 0,1 24,100 A38,38 0 0,1 100,100 A38,38 0 0,0 176,100 A76,76 0 0,1 100,176 Z" fill="#1d4ed8"/>
-          </svg>
-        </div>
-
-        <div class="nts-body">
-          <div class="nts-header-bar">
-            <span class="nts-nts-badge">대한민국 국세청 (NTS)</span>
-            <span>nts.go.kr • VERIFIED</span>
-          </div>
-
-          <div class="nts-title-block">
-            <div class="nts-main-heading">사업자등록증</div>
-            <div class="nts-tax-type">( 일반과세자 )</div>
-            <div class="nts-reg-line">
-              <span>등록번호 : 898-04-</span>
-              <span class="privacy-mask-digits">*****</span>
-            </div>
-          </div>
-
-          <div class="nts-fields">
-            <div class="nts-field-row">
-              <span class="nts-k">상 호 :</span>
-              <span class="nts-v" style="font-size: 13.5px;">엘티씨</span>
-            </div>
-
-            <div class="nts-field-row">
-              <span class="nts-k">성 명 :</span>
-              <div class="nts-v nts-split-row">
-                <span class="privacy-shield">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                  <span data-i18n="shieldBadge">비공개 / Masked</span>
-                </span>
-                <span style="font-size: 11px; color: #334155;">생년월일 : 1997년 03월 05일</span>
-              </div>
-            </div>
-
-            <div class="nts-field-row">
-              <span class="nts-k">개업연월일 :</span>
-              <span class="nts-v">2026년 09월 15일</span>
-            </div>
-
-            <div class="nts-field-row">
-              <span class="nts-k">사업장소재지 :</span>
-              <span class="nts-v">대전광역시 서구 도안동로303번안길 7-32, 401호(도안동)</span>
-            </div>
-
-            <div class="nts-hr"></div>
-
-            <div class="nts-field-row">
-              <span class="nts-k">사업의 종류 :</span>
-              <div class="nts-v" style="display: flex; flex-direction: column; gap: 4px;">
-                <div><span class="nts-box-tag">업태</span>교육서비스업</div>
-                <div><span class="nts-box-tag">종목</span>유학 컨설팅</div>
-              </div>
-            </div>
-
-            <div class="nts-hr"></div>
-
-            <div class="nts-field-row">
-              <span class="nts-k">발 급 사 유 :</span>
-              <span class="nts-v">신규</span>
-            </div>
-
-            <div class="nts-meta-checks">
-              <div>사업자 단위 과세 적용사업자 여부 : 여( ) 부(V)</div>
-              <div>전자세금계산서 전용 전자우편주소 :</div>
-            </div>
-          </div>
-
-          <div class="nts-issue-date">2026 년 10 월 02 일</div>
-
-          <div class="nts-bottom-codes">
-            <div>
-              <div class="nts-office-title">서대전세무서장</div>
-              <div class="nts-office-en">Seo-Daejeon District Tax Office</div>
-            </div>
-
-            <!-- Official Korean Red Tax Office Stamp -->
-            <svg width="52" height="52" viewBox="0 0 64 64" aria-label="Official Red Stamp">
-              <rect x="4" y="4" width="56" height="56" rx="4" fill="rgba(220, 38, 38, 0.06)" stroke="#dc2626" stroke-width="3.4"/>
-              <line x1="32" y1="6" x2="32" y2="58" stroke="#dc2626" stroke-width="1.4" opacity="0.45"/>
-              <line x1="6" y1="32" x2="58" y2="32" stroke="#dc2626" stroke-width="1.4" opacity="0.45"/>
-              <text x="18" y="25" fill="#dc2626" font-size="13" font-weight="900" text-anchor="middle">서</text>
-              <text x="46" y="25" fill="#dc2626" font-size="13" font-weight="900" text-anchor="middle">대</text>
-              <text x="18" y="49" fill="#dc2626" font-size="13" font-weight="900" text-anchor="middle">전</text>
-              <text x="46" y="49" fill="#dc2626" font-size="13" font-weight="900" text-anchor="middle">인</text>
-            </svg>
-          </div>
-
-          <div class="nts-barcode-grid" aria-hidden="true">
-            <div class="nts-barcode-mask">국세청 코드 01</div>
-            <div class="nts-barcode-mask">국세청 코드 02</div>
-            <div class="nts-barcode-mask">국세청 코드 03</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="privacy-disclaimer">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        <span data-i18n="privacyNote">
-          Xavfsizlik maqsadida rahbarning ism-familiyasi hamda ro‘yxat raqamining oxirgi 5 ta raqami yashirilgan.
+    <!-- Official Korean License Card -->
+    <section class="license-card">
+      <div class="license-info">
+        <span class="verified-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          <span data-i18n="licBadge">VERIFIED • 국세청</span>
         </span>
+        <div class="license-title" data-i18n="licTitle">Rasmiy Koreya litsenziyasi</div>
+        <div class="license-sub" data-i18n="licSub">엘티씨 (LTC) • Koreya Milliy soliq xizmati (사업자등록증)</div>
       </div>
-
-      <button type="button" class="btn-shimmer" style="min-height: 48px;" onclick="closeCertModal()" data-i18n="modalClose">
-        Yopish
+      <button type="button" class="btn-license" id="openLicenseBtn" data-i18n="licBtn">
+        Sertifikatni ko‘rish
       </button>
-    </div>
-  </div>
+    </section>
 
-  <!-- Floating Toast -->
-  <div id="copy-toast" class="floating-toast" role="status" aria-live="polite">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span id="toast-msg">Nusxalandi: +8210-9539-0090</span>
-  </div>
-
-  <script>
-    const i18nData = {
-      uz: {
-        navTag: "B2B Korea Education Hub",
-        heroPill: "B2B HAMKORLIKKA TAKLIF",
-        heroTagline: "Koreyada ta’lim olish bo‘yicha ishonchli hamkoringiz!",
-        heroSubtitle: "LTC Consulting O‘zbekistondagi barcha o‘quv markazlari va konsalting firmalarini o‘zaro manfaatli B2B hamkorlikka taklif etadi.",
-        heroPrimaryBtn: "B2B hamkorlikni boshlash — @agency_ltc",
-        heroSecondaryBtn: "Koreya litsenziyasini tekshirish (사업자등록증)",
-        stat1Num: "2018-yildan",
-        stat1Desc: "O‘zbekistonda tajriba",
-        stat2Desc: "Koreyada rasmiy litsenziya",
-        stat3Desc: "Masofaviy hujjat qabuli",
-        workflowHeading: "Hamkorlik qanday ishlaydi?",
-        workflowBadge: "3 bosqich",
-        introParagraph: "Agar sizning o‘quv markazingiz yoki konsalting firmangiz bo‘lsa va talabalaringiz Koreya universitetlarida tahsil olishni istasa, biz ular uchun universitetlarga hujjat topshirishdan boshlab, viza olishgacha bo‘lgan barcha jarayonlarda professional yordam ko‘rsatamiz.",
-        step1Title: "Talaba jalb qilish",
-        step1Desc: "Sizning markazingiz — o‘quv markazingiz yoki agentligingiz orqali talabalarni yig‘asiz.",
-        step2Title: "Hujjat va qabul",
-        step2Desc: "LTC Consulting Korea — hujjatlarni masofadan qabul qilamiz va universitetga topshiramiz.",
-        step3Title: "Viza va jo‘nash",
-        step3Desc: "To‘liq nazorat — viza rasmiylashtirish va talabani Koreyaga kuzatishgacha hamrohlik.",
-        whyHeading: "Nima uchun LTC Consulting?",
-        whyBadge: "5 afzallik",
-        feat1: "2018-yildan buyon O‘zbekistonda faoliyat yuritamiz.",
-        feat2: "Koreyada ham rasmiy ro‘yxatdan o‘tgan, 사업자 litsenziyasiga ega firmamiz.",
-        feat3: "Koreyaning ko‘plab universitetlari bilan rasmiy hamkorlik qilamiz.",
-        feat4: "Koreyaning deyarli barcha hududlaridagi universitetlar bilan ishlaymiz.",
-        feat5: "Talabalarning hujjat topshirish va viza jarayonlarini to‘liq qo‘llab-quvvatlaymiz.",
-        licHeading: "Rasmiy Koreya litsenziyasi (사업자등록증)",
-        licCompanyLabel: "Kompaniya (상호):",
-        licActivityLabel: "Faoliyat turi (업태 / 종목):",
-        licRegionLabel: "Manzil (사업장소재지):",
-        licViewBtn: "Hujjat nusxasini ko‘rish",
-        progHeading: "Hamkorlik doirasidagi ta’lim yo‘nalishlari",
-        prog1Title: "Magistratura — E-viza",
-        prog1Desc: "Universitet tomonidan to‘g‘ridan-to‘g‘ri elektron viza tasdiqnomasi (E-visa) rasmiylashtiriladigan tezkor magistratura dasturlari.",
-        prog2Title: "Magistratura — elchixona orqali",
-        prog2Desc: "Koreya elchixonasi orqali D-2 talaba vizasi asosida magistraturaga hujjat topshirish va to‘liq konsalting hamrohligi.",
-        prog3Title: "Bakalavr",
-        prog3Desc: "Koreyaning turli hududlaridagi nufuzli universitetlarning bakalavriat yo‘nalishlariga qabul va grant imkoniyatlari.",
-        prog4Title: "Kasbiy ta’lim",
-        prog4Desc: "Amaliy ko‘nikmalar va texnik mutaxassisliklarga yo‘naltirilgan kollej hamda kasbiy ta’lim (D-2-1) dasturlari.",
-        prog5Title: "Til kurslari (D-4)",
-        prog5Desc: "Universitet qoshidagi koreys tili markazlarida (D-4 vizasi) o‘qish va keyinchalik bakalavr/magistraturaga o‘tish imkoniyati.",
-        termsHeading: "B2B hamkorlik shartlari",
-        termsP1: "Hamkorlik shartlari talabalaringiz soni, tanlangan ta’lim bosqichi va universitetga qarab o‘zaro kelishiladi.",
-        termsP2: "Biz barcha hujjat va qabul jarayonlarini professional tarzda tashkil etib, hamkorlarimizga o‘z faoliyatini kengaytirish va yangi imkoniyatlardan foydalanishda ko‘maklashamiz.",
-        termsQuote: "Siz talabalarni jalb qiling, Koreyadagi qabul va hujjat jarayonlarini LTC Consulting bilan hamkorlikda amalga oshiring!",
-        contactHeading: "Hamkorlik uchun",
-        contactIntro: "B2B hamkorlik bo‘yicha batafsil ma’lumot olish va hamkorlikni yo‘lga qo‘yish uchun Telegram orqali biz bilan bog‘laning.",
-        cta1Title: "Telegram orqali B2B menejerga yozish",
-        cta1Sub: "@agency_ltc — hamkorlik shartlari va hamkorlikni yo‘lga qo‘yish",
-        cta2Title: "Rasmiy Telegram kanalimiz",
-        cta2Sub: "@ltcconsultinguz — yangiliklar va viza natijalari",
-        cta3Sub: "Koreya ofisi aloqa raqami (+8210-9539-0090)",
-        copyLabel: "Nusxa",
-        footerMotto: "LTC Consulting — birgalikda ko‘proq imkoniyatlar sari!",
-        modalHeading: "사업자등록증 — Rasmiy Koreya litsenziyasi",
-        shieldBadge: "비공개 / Yashirilgan",
-        privacyNote: "Xavfsizlik maqsadida rahbarning ism-familiyasi hamda ro‘yxat raqamining oxirgi 5 ta raqami yashirilgan.",
-        modalClose: "Yopish",
-        toastText: "Nusxalandi: +8210-9539-0090"
-      },
-      en: {
-        navTag: "B2B Korea Education Hub",
-        heroPill: "B2B PARTNERSHIP INVITATION",
-        heroTagline: "Your trusted partner for studying in South Korea!",
-        heroSubtitle: "LTC Consulting invites all language centers and education consulting agencies in Uzbekistan to mutually beneficial B2B cooperation.",
-        heroPrimaryBtn: "Start B2B Partnership — @agency_ltc",
-        heroSecondaryBtn: "Verify Korean License (사업자등록증)",
-        stat1Num: "Since 2018",
-        stat1Desc: "Experience in Uzbekistan",
-        stat2Desc: "Official Korean license",
-        stat3Desc: "Remote document intake",
-        workflowHeading: "How B2B Cooperation Works",
-        workflowBadge: "3 steps",
-        introParagraph: "If you run an education center or consulting agency and your students wish to study at universities in South Korea, we provide end-to-end professional support — from university application to visa issuance.",
-        step1Title: "Student Recruitment",
-        step1Desc: "Your center — recruit and prepare prospective students through your academy or agency.",
-        step2Title: "Documents & Admission",
-        step2Desc: "LTC Consulting Korea — remote document review, university submission, and admission.",
-        step3Title: "Visa & Departure",
-        step3Desc: "Full supervision — complete visa processing and arrival guidance in South Korea.",
-        whyHeading: "Why LTC Consulting?",
-        whyBadge: "5 advantages",
-        feat1: "Operating in Uzbekistan since 2018 with a proven track record.",
-        feat2: "Officially registered company in South Korea holding a 사업자 business license.",
-        feat3: "Official partnerships with numerous universities across South Korea.",
-        feat4: "Direct admission network covering universities in almost every region of Korea.",
-        feat5: "Comprehensive end-to-end support for student applications and visa processing.",
-        licHeading: "Official Korean License (사업자등록증)",
-        licCompanyLabel: "Company Name (상호):",
-        licActivityLabel: "Business Scope (업태 / 종목):",
-        licRegionLabel: "Registered Address (사업장소재지):",
-        licViewBtn: "View License Copy",
-        progHeading: "Study Programs Available for B2B Partners",
-        prog1Title: "Master’s Degree — E-Visa",
-        prog1Desc: "Fast-track Master’s programs with direct electronic visa confirmation (E-visa) issued through partner universities.",
-        prog2Title: "Master’s Degree — Via Embassy",
-        prog2Desc: "Standard D-2 student visa Master’s admissions through the Korean Embassy with full document support.",
-        prog3Title: "Bachelor’s Degree",
-        prog3Desc: "Undergraduate degree admissions and scholarship opportunities across leading universities throughout Korea.",
-        prog4Title: "Vocational Education",
-        prog4Desc: "Practical college and technical vocational degree programs (D-2-1) focused on career-ready skills.",
-        prog5Title: "Language Courses (D-4)",
-        prog5Desc: "University-affiliated Korean language institutes (D-4 visa) with smooth progression to degree programs.",
-        termsHeading: "B2B Cooperation Terms",
-        termsP1: "Partnership terms are tailored individually based on your student volume, selected academic level, and target university.",
-        termsP2: "We professionally manage all documentation and admission workflows, empowering partners to scale their operations and unlock new opportunities.",
-        termsQuote: "You recruit the students — handle Korean university admissions and documentation in partnership with LTC Consulting!",
-        contactHeading: "For B2B Partnership",
-        contactIntro: "Contact us via Telegram to receive detailed B2B partnership terms and launch our cooperation.",
-        cta1Title: "Message B2B Manager on Telegram",
-        cta1Sub: "@agency_ltc — partnership terms & onboarding",
-        cta2Title: "Official Telegram Channel",
-        cta2Sub: "@ltcconsultinguz — updates & visa approvals",
-        cta3Sub: "Korea Office Direct Line (+8210-9539-0090)",
-        copyLabel: "Copy",
-        footerMotto: "LTC Consulting — together toward greater opportunities!",
-        modalHeading: "사업자등록증 — Official Korean Business License",
-        shieldBadge: "비공개 / Masked",
-        privacyNote: "For privacy protection, the representative’s name and the last 5 digits of the registration number are masked.",
-        modalClose: "Close",
-        toastText: "Copied: +8210-9539-0090"
-      },
-      ko: {
-        navTag: "B2B 한국 유학 파트너 허브",
-        heroPill: "B2B 파트너십 제안",
-        heroTagline: "대한민국 유학의 가장 신뢰할 수 있는 파트너, LTC Consulting!",
-        heroSubtitle: "LTC Consulting은 우즈베키스탄 내 모든 어학원 및 유학 컨설팅 기관을 상호 호혜적인 B2B 파트너십에 초대합니다.",
-        heroPrimaryBtn: "B2B 제휴 문의하기 — @agency_ltc",
-        heroSecondaryBtn: "한국 사업자등록증 확인 (사업자등록증)",
-        stat1Num: "2018년 설립",
-        stat1Desc: "우즈베키스탄 현지 업력",
-        stat2Desc: "대한민국 정식 사업자",
-        stat3Desc: "100% 비대면 서류 접수",
-        workflowHeading: "B2B 협력 프로세스",
-        workflowBadge: "3단계 진행",
-        introParagraph: "귀사의 어학원이나 유학 컨설팅 기관의 학생들이 한국 대학교 진학을 희망한다면, 대학 입학 지원부터 비자 발급까지 전 과정을 전문적으로 지원해 드립니다.",
-        step1Title: "01 학생 모집",
-        step1Desc: "파트너 기관 — 귀사의 어학원 또는 컨설팅 센터를 통해 유학 희망 학생을 모집합니다.",
-        step2Title: "02 서류 및 입학 진행",
-        step2Desc: "LTC Consulting Korea — 비대면 서류 검토 및 한국 대학교 입학 원서 접수를 진행합니다.",
-        step3Title: "03 비자 및 출국 관리",
-        step3Desc: "전 과정 밀착 관리 — 사증(비자) 발급 지원부터 한국 입국까지 책임지고 안내합니다.",
-        whyHeading: "왜 LTC Consulting인가요?",
-        whyBadge: "5대 핵심 강점",
-        feat1: "2018년부터 우즈베키스탄 현지에서 꾸준히 유학 컨설팅을 운영하고 있습니다.",
-        feat2: "대한민국 국세청에 정식 등록된 사업자등록증(엘티씨)을 보유한 합법 법인입니다.",
-        feat3: "대한민국 다수의 우수 대학교와 공식 입학 협력 관계를 맺고 있습니다.",
-        feat4: "서울·수도권부터 지방 거점까지 한국 전역의 대학교 입학 진행이 가능합니다.",
-        feat5: "학생의 대학 지원 서류 준비부터 최종 비자 발급까지 전 과정을 완벽히 지원합니다.",
-        licHeading: "대한민국 정식 사업자등록증 (사업자등록증)",
-        licCompanyLabel: "상호 (법인/업체명):",
-        licActivityLabel: "업태 / 종목:",
-        licRegionLabel: "사업장 소재지:",
-        licViewBtn: "사업자등록증 사본 보기",
-        progHeading: "B2B 협력 가능 교육 과정",
-        prog1Title: "석사 과정 — 전자비자 (E-visa)",
-        prog1Desc: "대학교를 통해 신속하게 전자비자(E-visa) 확인서가 발급되는 석사 학위 패스트트랙 과정입니다.",
-        prog2Title: "석사 과정 — 대사관 비자",
-        prog2Desc: "주우즈베키스탄 대한민국 대사관을 통한 정규 D-2 유학 비자 석사 입학 및 서류 대행 과정입니다.",
-        prog3Title: "학사 과정 (학부)",
-        prog3Desc: "대한민국 전역 주요 대학교의 학부 신·편입학 지원 및 외국인 장학금 매칭 프로그램입니다.",
-        prog4Title: "전문학사 (직업·기술 교육)",
-        prog4Desc: "실무 중심 기술과 취업 연계 역량을 키우는 전문대학(D-2-1) 학위 과정입니다.",
-        prog5Title: "한국어 어학연수 (D-4)",
-        prog5Desc: "대학교 부설 한국어교육원(D-4 비자) 연수 및 수료 후 학부·대학원 진학 연계 과정입니다.",
-        termsHeading: "B2B 파트너십 협력 조건",
-        termsP1: "협력 조건은 귀사의 추천 학생 규모, 희망 교육 과정 및 지원 대학교에 따라 상호 협의를 통해 합리적으로 결정됩니다.",
-        termsP2: "복잡한 입학 행정과 서류 절차를 LTC Consulting이 전문적으로 대행하여 파트너사가 학생 모집과 사업 확장에만 집중할 수 있도록 돕습니다.",
-        termsQuote: "학생 모집은 귀사가, 한국 대학 입학과 서류·비자 절차는 LTC Consulting과 함께 진행하세요!",
-        contactHeading: "B2B 제휴 및 상담 문의",
-        contactIntro: "B2B 협력 조건 안내 및 파트너십 체결을 원하시면 아래 텔레그램으로 언제든 문의해 주세요.",
-        cta1Title: "텔레그램 B2B 전담 매니저 문의",
-        cta1Sub: "@agency_ltc — 제휴 조건 안내 및 파트너 등록",
-        cta2Title: "공식 텔레그램 채널",
-        cta2Sub: "@ltcconsultinguz — 최신 입시 소식 및 비자 합격 사례",
-        cta3Sub: "한국 사무소 직통 전화 (+8210-9539-0090)",
-        copyLabel: "복사",
-        footerMotto: "LTC Consulting — 함께 더 큰 기회의 미래로!",
-        modalHeading: "사업자등록증 — 대한민국 국세청 정식 등록",
-        shieldBadge: "비공개 / Masked",
-        privacyNote: "개인정보 보호를 위해 대표자 성명 및 사업자등록번호 뒷 5자리는 비공개 처리되었습니다.",
-        modalClose: "닫기",
-        toastText: "복사되었습니다: +8210-9539-0090"
-      }
-    };
-
-    let activeLang = "uz";
-    let toastTimeout = null;
-
-    function switchLang(lang) {
-      if (!i18nData[lang]) return;
-      activeLang = lang;
-      document.documentElement.lang = lang;
-
-      const pill = document.getElementById("lang-pill");
-      const btnUz = document.getElementById("btn-uz");
-      const btnEn = document.getElementById("btn-en");
-      const btnKo = document.getElementById("btn-ko");
-
-      if (pill) pill.setAttribute("data-active", lang);
-      if (btnUz && btnEn && btnKo) {
-        btnUz.classList.toggle("active", lang === "uz");
-        btnEn.classList.toggle("active", lang === "en");
-        btnKo.classList.toggle("active", lang === "ko");
-      }
-
-      const dict = i18nData[lang];
-      const nodes = document.querySelectorAll("[data-i18n]");
-      for (let i = 0; i < nodes.length; i++) {
-        const key = nodes[i].getAttribute("data-i18n");
-        if (dict[key]) {
-          nodes[i].textContent = dict[key];
-        }
-      }
-    }
-
-    function toggleProgram(triggerBtn) {
-      const card = triggerBtn.closest(".program-accordion");
-      if (!card) return;
-      const isOpen = card.classList.contains("open");
-      card.classList.toggle("open", !isOpen);
-      triggerBtn.setAttribute("aria-expanded", String(!isOpen));
-    }
-
-    function openCertModal() {
-      const modal = document.getElementById("cert-modal");
-      if (!modal) return;
-      modal.classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeCertModal() {
-      const modal = document.getElementById("cert-modal");
-      if (!modal) return;
-      modal.classList.remove("active");
-      document.body.style.overflow = "";
-    }
-
-    function closeOnOverlay(e) {
-      if (e.target && e.target.id === "cert-modal") {
-        closeCertModal();
-      }
-    }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeCertModal();
-      }
-    });
-
-    function copyPhoneNumber() {
-      const rawPhone = "+8210-9539-0090";
-      try {
-        const helper = document.createElement("input");
-        helper.value = rawPhone;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        helper.setSelectionRange(0, 99999);
-        document.execCommand("copy");
-        document.body.removeChild(helper);
-      } catch (err) {
-        // Silent fallback
-      }
-
-      const toast = document.getElementById("copy-toast");
-      const toastMsg = document.getElementById("toast-msg");
-      if (toast && toastMsg) {
-        toastMsg.textContent = i18nData[activeLang].toastText;
-        toast.classList.add("show");
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(function () {
-          toast.classList.remove("show");
-        }, 2500);
-      }
-    }
-
-    // Optional graceful detection if license.webp or license.png is placed alongside index.html
-    (function probeExternalLicenseImage() {
-      const candidates = ["./license.webp", "./license.png"];
-      let idx = 0;
-      const imgEl = document.getElementById("cert-external-img");
-      const frameEl = document.getElementById("cert-image-container");
-      const vectorEl = document.getElementById("nts-vector-doc");
-      if (!imgEl || !frameEl || !vectorEl) return;
-
-      function tryNext() {
-        if (idx >= candidates.length) return;
-        const probe = new Image();
-        const src = candidates[idx++];
-        probe.onload = function () {
-          imgEl.src = src;
-          frameEl.style.display = "block";
-          vectorEl.style.display = "none";
-        };
-        probe.onerror = tryNext;
-        probe.src = src;
-      }
-      tryNext();
-    })();
-
-    // Smooth Scroll-Reveal with Immediate Fallback
-    (function initScrollReveal() {
-      if (!("IntersectionObserver" in window)) return;
-      document.documentElement.classList.add("js-ready");
-      const targets = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.remove("pending");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
-      );
-
-      targets.forEach(function (el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top > window.innerHeight * 0.92) {
-          el.classList.add("pending");
-        }
-        observer.observe(el);
-      });
-    })();
-  </script>
-</body>
-</html>
-
+    <!-- B2B Terms -->
+    <section class="glass-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span data-i18n="termsTitle">B2B hamkorlik shartlari</span>
+        </h2>
+      </div>
+      <p class="card-lead" style="margin-bottom: 0;" data-i18n="termsText">
+        Hamkorlik shartlari talabalaringiz soni, tanlangan ta’lim bosqichi va universitetga qarab o‘zaro kelishiladi. Biz barcha hujjat va qabul jaray
